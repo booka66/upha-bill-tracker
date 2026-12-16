@@ -60,7 +60,7 @@ Skip this to start. Without a key everything works, the AI columns say "not asse
 
 ## Step 4. Put the code on GitHub and add the secrets
 
-1. Use UPHA's shared GitHub account, not a personal one, so the tracker survives people leaving. The code goes into a **Public** repository named `upha-bill-tracker`, because public repositories run for free. Whoever set this tracker up does this part once with git. Don't upload the folder through GitHub's website, because that misses hidden files. No passwords or keys go in the repository. They go in the next step.
+1. The code is already on GitHub at https://github.com/booka66/upha-bill-tracker. No passwords or keys go in the repository. They go in the next step.
 2. In the repository, go to **Settings**, then **Secrets and variables**, then **Actions**, then **New repository secret**, and add each of these:
 
    | Name | Value |
@@ -101,7 +101,7 @@ Don't lower `bills_min_minutes` below 60 or `calendar_min_minutes` below 480. Th
 
 ## Step 7. Turn it on
 
-On GitHub, go to **Actions**, then **UPHA bill tracker**, then **Run workflow**, to run it once now. After that it runs by itself every 30 minutes. Most of those runs just check the clock and stop, because the tracker itself holds to the Legislature's limits. Click any run to see its digest.
+On GitHub, go to **Actions**, then **UPHA bill tracker**. It starts paused so it doesn't fail before the secrets are in, so click **Enable workflow** first. Then click **Run workflow** to run it once now. After that it runs by itself every 30 minutes. Most of those runs just check the clock and stop, because the tracker itself holds to the Legislature's limits. Click any run to see its digest.
 
 The first run treats every health bill as new and can take 15–30 minutes, because it reads every bill once with a short pause between requests.
 
