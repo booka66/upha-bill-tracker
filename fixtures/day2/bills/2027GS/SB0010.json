@@ -1,0 +1,48 @@
+{
+  "billNumber": "SB0010",
+  "sessionID": "2027GS",
+  "shortTitle": "Income Tax Amendments",
+  "generalProvisions": "This bill reduces the individual and corporate income tax rate.",
+  "primeSponsorName": "Sen. Victor Lund",
+  "floorSponsorName": "",
+  "lastAction": "Senate Rules Committee/ referred to Senate Revenue and Taxation Committee",
+  "lastActionDate": "01/19/2027",
+  "lastActionOwner": "Senate Rules Committee",
+  "actionHistoryList": [
+    {
+      "actionDate": "01/19/2027",
+      "description": "Senate/ received bill from Legislative Research",
+      "owner": "Clerk of the Senate"
+    },
+    {
+      "actionDate": "01/19/2027",
+      "description": "Senate/ 1st reading (Introduced)",
+      "owner": "Clerk of the Senate"
+    },
+    {
+      "actionDate": "01/19/2027",
+      "description": "Senate Rules Committee/ referred to Senate Revenue and Taxation Committee",
+      "owner": "Senate Rules Committee"
+    }
+  ],
+  "billVersionList": [
+    {
+      "subNumber": "0",
+      "sectionAffected": [
+        {
+          "secNo": "59-7-104"
+        },
+        {
+          "secNo": "59-10-104"
+        }
+      ],
+      "billDocs": [
+        {
+          "url": "/~2027/bills/static/SB0010.html",
+          "fileType": "html"
+        }
+      ]
+    }
+  ],
+  "trackingID": "TRKSB0010"
+}

@@ -1,0 +1,63 @@
+{
+  "billNumber": "HB0033",
+  "sessionID": "2027GS",
+  "shortTitle": "School Vaccination Exemption Changes",
+  "generalProvisions": "This bill amends the process for exemptions from school immunization requirements.",
+  "primeSponsorName": "Rep. Ellen Marsh",
+  "floorSponsorName": "",
+  "lastAction": "House/ passed 3rd reading",
+  "lastActionDate": "02/01/2027",
+  "lastActionOwner": "House",
+  "actionHistoryList": [
+    {
+      "actionDate": "01/19/2027",
+      "description": "House/ received bill from Legislative Research",
+      "owner": "Clerk of the House"
+    },
+    {
+      "actionDate": "01/19/2027",
+      "description": "House/ 1st reading (Introduced)",
+      "owner": "Clerk of the House"
+    },
+    {
+      "actionDate": "01/20/2027",
+      "description": "House Rules Committee/ referred to House Education Committee",
+      "owner": "House Rules Committee"
+    },
+    {
+      "actionDate": "01/24/2027",
+      "description": "House Comm - Favorable Recommendation",
+      "owner": "House Education Committee"
+    },
+    {
+      "actionDate": "01/30/2027",
+      "description": "House/ 2nd reading",
+      "owner": "House"
+    },
+    {
+      "actionDate": "02/01/2027",
+      "description": "House/ passed 3rd reading",
+      "owner": "House"
+    }
+  ],
+  "billVersionList": [
+    {
+      "subNumber": "0",
+      "sectionAffected": [
+        {
+          "secNo": "53G-9-302"
+        },
+        {
+          "secNo": "53G-9-303"
+        }
+      ],
+      "billDocs": [
+        {
+          "url": "/~2027/bills/static/HB0033.html",
+          "fileType": "html"
+        }
+      ]
+    }
+  ],
+  "trackingID": "TRKHB0033"
+}

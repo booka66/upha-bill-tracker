@@ -1,0 +1,48 @@
+{
+  "billNumber": "HB0150",
+  "sessionID": "2027GS",
+  "shortTitle": "Motor Vehicle Insurance Revisions",
+  "generalProvisions": "This bill amends personal injury protection coverage limits for motor vehicle insurance policies.",
+  "primeSponsorName": "Rep. Tom Becker",
+  "floorSponsorName": "",
+  "lastAction": "House Rules Committee/ referred to House Business and Labor Committee",
+  "lastActionDate": "01/22/2027",
+  "lastActionOwner": "House Rules Committee",
+  "actionHistoryList": [
+    {
+      "actionDate": "01/19/2027",
+      "description": "House/ received bill from Legislative Research",
+      "owner": "Clerk of the House"
+    },
+    {
+      "actionDate": "01/19/2027",
+      "description": "House/ 1st reading (Introduced)",
+      "owner": "Clerk of the House"
+    },
+    {
+      "actionDate": "01/22/2027",
+      "description": "House Rules Committee/ referred to House Business and Labor Committee",
+      "owner": "House Rules Committee"
+    }
+  ],
+  "billVersionList": [
+    {
+      "subNumber": "0",
+      "sectionAffected": [
+        {
+          "secNo": "31A-22-302"
+        },
+        {
+          "secNo": "31A-22-307"
+        }
+      ],
+      "billDocs": [
+        {
+          "url": "/~2027/bills/static/HB0150.html",
+          "fileType": "html"
+        }
+      ]
+    }
+  ],
+  "trackingID": "TRKHB0150"
+}

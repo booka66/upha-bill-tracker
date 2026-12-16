@@ -1,0 +1,48 @@
+{
+  "billNumber": "HB0300",
+  "sessionID": "2027GS",
+  "shortTitle": "Consumer Data Privacy Amendments",
+  "generalProvisions": "This bill amends consumer data privacy provisions, including protections for health information held by data brokers.",
+  "primeSponsorName": "Rep. Sam Reyes",
+  "floorSponsorName": "",
+  "lastAction": "House Rules Committee/ referred to House Economic Development Committee",
+  "lastActionDate": "01/23/2027",
+  "lastActionOwner": "House Rules Committee",
+  "actionHistoryList": [
+    {
+      "actionDate": "01/19/2027",
+      "description": "House/ received bill from Legislative Research",
+      "owner": "Clerk of the House"
+    },
+    {
+      "actionDate": "01/19/2027",
+      "description": "House/ 1st reading (Introduced)",
+      "owner": "Clerk of the House"
+    },
+    {
+      "actionDate": "01/23/2027",
+      "description": "House Rules Committee/ referred to House Economic Development Committee",
+      "owner": "House Rules Committee"
+    }
+  ],
+  "billVersionList": [
+    {
+      "subNumber": "0",
+      "sectionAffected": [
+        {
+          "secNo": "13-61-101"
+        },
+        {
+          "secNo": "13-61-302"
+        }
+      ],
+      "billDocs": [
+        {
+          "url": "/~2027/bills/static/HB0300.html",
+          "fileType": "html"
+        }
+      ]
+    }
+  ],
+  "trackingID": "TRKHB0300"
+}

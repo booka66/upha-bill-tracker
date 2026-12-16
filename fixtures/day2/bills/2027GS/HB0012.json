@@ -1,0 +1,53 @@
+{
+  "billNumber": "HB0012",
+  "sessionID": "2027GS",
+  "shortTitle": "Medicaid Coverage Amendments",
+  "generalProvisions": "This bill modifies Medicaid eligibility provisions and requires the department to seek a waiver for continuous coverage of children.",
+  "primeSponsorName": "Rep. Lisa Harmon",
+  "floorSponsorName": "",
+  "lastAction": "House Comm - Favorable Recommendation",
+  "lastActionDate": "01/28/2027",
+  "lastActionOwner": "House Health and Human Services Committee",
+  "actionHistoryList": [
+    {
+      "actionDate": "01/19/2027",
+      "description": "House/ received bill from Legislative Research",
+      "owner": "Clerk of the House"
+    },
+    {
+      "actionDate": "01/19/2027",
+      "description": "House/ 1st reading (Introduced)",
+      "owner": "Clerk of the House"
+    },
+    {
+      "actionDate": "01/21/2027",
+      "description": "House Rules Committee/ referred to House Health and Human Services Committee",
+      "owner": "House Rules Committee"
+    },
+    {
+      "actionDate": "01/28/2027",
+      "description": "House Comm - Favorable Recommendation",
+      "owner": "House Health and Human Services Committee"
+    }
+  ],
+  "billVersionList": [
+    {
+      "subNumber": "0",
+      "sectionAffected": [
+        {
+          "secNo": "26B-3-108"
+        },
+        {
+          "secNo": "26B-3-113"
+        }
+      ],
+      "billDocs": [
+        {
+          "url": "/~2027/bills/static/HB0012.html",
+          "fileType": "html"
+        }
+      ]
+    }
+  ],
+  "trackingID": "TRKHB0012"
+}

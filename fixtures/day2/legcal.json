@@ -1,0 +1,26 @@
+{
+  "meetings": [
+    {
+      "mtgID": "1001",
+      "committee": "House Health and Human Services Committee",
+      "mtgDate": "01/27/2027",
+      "mtgTime": "8:00 AM",
+      "location": "30 House Building"
+    },
+    {
+      "mtgID": "1002",
+      "committee": "Social Services Appropriations Subcommittee",
+      "mtgDate": "02/04/2027",
+      "mtgTime": "8:00 AM",
+      "location": "30 House Building"
+    },
+    {
+      "mtgID": "1003",
+      "committee": "Senate Health and Human Services Committee",
+      "mtgDate": "02/05/2027",
+      "mtgTime": "1:30 PM",
+      "location": "215 Senate Building",
+      "description": "Consideration of S.B. 45, 1st Substitute"
+    }
+  ]
+}

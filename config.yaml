@@ -1,0 +1,149 @@
+# UPHA bill tracker settings. Edit this file on GitHub (pencil icon) and commit.
+# Lines starting with # are comments and are ignored.
+
+session:
+  id: 2027GS            # Utah's name for the session: year + GS (General Session) or S1, S2 (special)
+  start: 2027-01-19     # first day of hourly checking
+  end: 2027-03-05       # last day of hourly checking; daily checks the rest of the year
+  timezone: America/Denver
+
+polling:
+  # The Legislature asks for bills at most once an hour and calendars at most 3 times a day.
+  # Do not lower these numbers.
+  bills_min_minutes: 60
+  calendar_min_minutes: 480
+  request_delay_seconds: 0.5   # pause between requests so the first big fetch is gentle
+  max_retries: 4
+  hearing_lookahead_days: 14   # how far ahead to look for scheduled hearings
+
+relevance:
+  # A bill gets points from each rule below. Points add up.
+  #   include_at or more  -> "include" (goes on the Tracker tab)
+  #   review_at or more   -> "review"  (goes on the Review Queue tab for a person to decide)
+  #   less                -> "exclude" (not shown)
+  # The Override column in the sheet always wins over the points.
+  include_at: 3
+  review_at: 1
+
+  committees:
+    points: 3
+    # A bill matches if its committee name contains one of these (capital letters don't matter).
+    names:
+      - House Health and Human Services
+      - Senate Health and Human Services
+      - Social Services Appropriations
+
+  # Utah Code sections the bill changes. "26B" matches 26B-1-102; "58-17b" matches 58-17b-301.
+  # Only the highest-scoring code rule counts.
+  code:
+    - {prefix: "26B", points: 3, label: "Title 26B Health and Human Services"}
+    - {prefix: "62A", points: 3, label: "Title 62A Human Services (older numbering)"}
+    # Insurance is broad (auto, home, title insurance), so it alone sends a bill to review.
+    - {prefix: "31A", points: 2, label: "Title 31A Insurance"}
+    # Title 58: health professions only.
+    - {prefix: "58-5a", points: 3, label: "Podiatric Physician"}
+    - {prefix: "58-16a", points: 3, label: "Optometry"}
+    - {prefix: "58-17b", points: 3, label: "Pharmacy"}
+    - {prefix: "58-24b", points: 3, label: "Physical Therapy"}
+    - {prefix: "58-31b", points: 3, label: "Nurse Practice"}
+    - {prefix: "58-37", points: 3, label: "Controlled Substances"}
+    - {prefix: "58-37f", points: 3, label: "Controlled Substance Database"}
+    - {prefix: "58-40", points: 3, label: "Recreational Therapy"}
+    - {prefix: "58-41", points: 3, label: "Speech-Language Pathology and Audiology"}
+    - {prefix: "58-42a", points: 3, label: "Occupational Therapy"}
+    - {prefix: "58-44a", points: 3, label: "Nurse Midwife"}
+    - {prefix: "58-47b", points: 3, label: "Massage Therapy"}
+    - {prefix: "58-54", points: 3, label: "Radiologic Technologist"}
+    - {prefix: "58-57", points: 3, label: "Respiratory Care"}
+    - {prefix: "58-60", points: 3, label: "Mental Health Professional Practice"}
+    - {prefix: "58-61", points: 3, label: "Psychologist"}
+    - {prefix: "58-67", points: 3, label: "Medical Practice"}
+    - {prefix: "58-68", points: 3, label: "Osteopathic Medical Practice"}
+    - {prefix: "58-69", points: 3, label: "Dentist and Dental Hygienist"}
+    - {prefix: "58-70a", points: 3, label: "Physician Assistant"}
+    - {prefix: "58-71", points: 3, label: "Naturopathic Physician"}
+    - {prefix: "58-73", points: 3, label: "Chiropractic Physician"}
+    - {prefix: "58-77", points: 3, label: "Direct-Entry Midwife"}
+    # Add your own, for example:
+    # - {prefix: "53G-9", points: 2, label: "School health requirements"}
+
+  keywords:
+    title_points: 2        # a keyword in the bill title
+    description_points: 1  # a keyword in the bill description
+    # Whole words, capital letters don't matter. End a word with * to match any ending
+    # ("vaccin*" matches vaccine, vaccines, vaccination).
+    terms:
+      - medicaid
+      - chip
+      - health
+      - insurance
+      - pharmac*
+      - prescription*
+      - mental health
+      - behavioral health
+      - suicide
+      - substance use
+      - opioid*
+      - overdose
+      - naloxone
+      - alcohol*
+      - tobacco
+      - nicotine
+      - vap*
+      - e-cigarette*
+      - cannabis
+      - vaccin*
+      - immuniz*
+      - public health
+      - hospital*
+      - maternal
+      - prenatal
+      - postpartum
+      - pregnan*
+      - infant
+      - nutrition
+      - food security
+      - fluorid*
+      - air quality
+      - lead poisoning
+      - disease
+      - epidemic
+      - firearm safety
+      - health care
+      - clinic*
+      - nurs*
+      - physician*
+      - medical
+
+  # Words that make a health match less likely. Their points are added once (they are negative).
+  negative_keywords:
+    points: -3
+    terms:
+      - motor vehicle
+      - title insurance
+      - property insurance
+      - crop insurance
+      - unemployment insurance
+
+impact:
+  enabled: true
+  model: claude-sonnet-5-5
+  effort: medium          # low, medium, high: more effort costs more
+  max_tokens: 16000
+  # The list Claude must pick health areas from. Edit freely.
+  health_areas:
+    - Access to care and coverage
+    - Medicaid and CHIP
+    - Behavioral and mental health
+    - Substance use
+    - Tobacco and nicotine
+    - Immunization and communicable disease
+    - Maternal and child health
+    - Chronic disease and nutrition
+    - Environmental health
+    - Injury and violence prevention
+    - Health workforce and licensing
+    - Health equity and social determinants
+    - Public health infrastructure and data
+    - Pharmaceuticals and prescription drugs
+    - Health insurance regulation

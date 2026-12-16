@@ -1,0 +1,48 @@
+{
+  "billNumber": "SB0120",
+  "sessionID": "2027GS",
+  "shortTitle": "Hospital Price Transparency",
+  "generalProvisions": "This bill requires certain facilities to post standard charges online.",
+  "primeSponsorName": "Sen. Paul Nguyen",
+  "floorSponsorName": "",
+  "lastAction": "Senate Rules Committee/ referred to Senate Business and Labor Committee",
+  "lastActionDate": "01/20/2027",
+  "lastActionOwner": "Senate Rules Committee",
+  "actionHistoryList": [
+    {
+      "actionDate": "01/19/2027",
+      "description": "Senate/ received bill from Legislative Research",
+      "owner": "Clerk of the Senate"
+    },
+    {
+      "actionDate": "01/19/2027",
+      "description": "Senate/ 1st reading (Introduced)",
+      "owner": "Clerk of the Senate"
+    },
+    {
+      "actionDate": "01/20/2027",
+      "description": "Senate Rules Committee/ referred to Senate Business and Labor Committee",
+      "owner": "Senate Rules Committee"
+    }
+  ],
+  "billVersionList": [
+    {
+      "subNumber": "0",
+      "sectionAffected": [
+        {
+          "secNo": "13-2-1"
+        },
+        {
+          "secNo": "13-2-6"
+        }
+      ],
+      "billDocs": [
+        {
+          "url": "/~2027/bills/static/SB0120.html",
+          "fileType": "html"
+        }
+      ]
+    }
+  ],
+  "trackingID": "TRKSB0120"
+}

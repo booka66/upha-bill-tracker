@@ -1,0 +1,73 @@
+{
+  "billNumber": "SB0045",
+  "sessionID": "2027GS",
+  "shortTitle": "Tobacco Retail Permit Amendments",
+  "generalProvisions": "This bill amends tobacco retail permit requirements and penalties for sales to minors.",
+  "primeSponsorName": "Sen. Daniel Ortiz",
+  "floorSponsorName": "",
+  "lastAction": "Senate Comm - Substitute Recommendation",
+  "lastActionDate": "01/29/2027",
+  "lastActionOwner": "Senate Health and Human Services Committee",
+  "actionHistoryList": [
+    {
+      "actionDate": "01/19/2027",
+      "description": "Senate/ received bill from Legislative Research",
+      "owner": "Clerk of the Senate"
+    },
+    {
+      "actionDate": "01/19/2027",
+      "description": "Senate/ 1st reading (Introduced)",
+      "owner": "Clerk of the Senate"
+    },
+    {
+      "actionDate": "01/22/2027",
+      "description": "Senate Rules Committee/ referred to Senate Health and Human Services Committee",
+      "owner": "Senate Rules Committee"
+    },
+    {
+      "actionDate": "01/29/2027",
+      "description": "Senate Comm - Substitute Recommendation",
+      "owner": "Senate Health and Human Services Committee"
+    }
+  ],
+  "billVersionList": [
+    {
+      "subNumber": "0",
+      "sectionAffected": [
+        {
+          "secNo": "26B-7-503"
+        },
+        {
+          "secNo": "26B-7-507"
+        }
+      ],
+      "billDocs": [
+        {
+          "url": "/~2027/bills/static/SB0045.html",
+          "fileType": "html"
+        }
+      ]
+    },
+    {
+      "subNumber": "1",
+      "sectionAffected": [
+        {
+          "secNo": "26B-7-503"
+        },
+        {
+          "secNo": "26B-7-507"
+        },
+        {
+          "secNo": "26B-7-516"
+        }
+      ],
+      "billDocs": [
+        {
+          "url": "/~2027/bills/static/SB0045S01.html",
+          "fileType": "html"
+        }
+      ]
+    }
+  ],
+  "trackingID": "TRKSB0045"
+}

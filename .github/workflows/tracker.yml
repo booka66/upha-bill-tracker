@@ -1,0 +1,57 @@
+name: UPHA bill tracker
+
+on:
+  schedule:
+    # Every 30 minutes. The tracker itself decides whether to fetch anything:
+    # bills at most hourly and calendars at most every 8 hours during the session,
+    # and once a day otherwise (see src/schedule.ts and config.yaml).
+    - cron: "7,37 * * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write # to commit state/state.json back to the repo
+
+concurrency:
+  group: tracker-state # never run two at once; they would race on the state file
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Run tracker
+        run: npm run -s tracker -- run
+        env:
+          UTAH_LEG_TOKEN: ${{ secrets.UTAH_LEG_TOKEN }}
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          SHEET_ID: ${{ secrets.SHEET_ID }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
+
+      - name: Show digest on the run page
+        if: always()
+        run: if [ -f out/digest.md ]; then cat out/digest.md >> "$GITHUB_STEP_SUMMARY"; fi
+
+      - name: Save state
+        if: always()
+        run: |
+          git config user.name "upha-tracker-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state/state.json 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "State unchanged."
+          else
+            git commit -m "Update tracker state"
+            git pull --rebase
+            git push
+          fi

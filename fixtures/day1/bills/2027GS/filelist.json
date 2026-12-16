@@ -1,0 +1,25 @@
+{
+  "files": [
+    {
+      "fileName": "0012",
+      "billNumber": "HB0012",
+      "shortTitle": "Medicaid Coverage Amendments",
+      "sponsor": "Rep. Lisa Harmon",
+      "updatetime": "2027-01-25T17:00:00"
+    },
+    {
+      "fileName": "0123",
+      "billNumber": "",
+      "shortTitle": "Opioid Settlement Fund Uses",
+      "sponsor": "Sen. Mark Ellis",
+      "updatetime": "2027-01-25T17:00:00"
+    },
+    {
+      "fileName": "0456",
+      "billNumber": "",
+      "shortTitle": "Hunting License Fee Changes",
+      "sponsor": "Rep. Joe Carver",
+      "updatetime": "2027-01-25T17:00:00"
+    }
+  ]
+}

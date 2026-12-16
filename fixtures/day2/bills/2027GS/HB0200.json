@@ -1,0 +1,45 @@
+{
+  "billNumber": "HB0200",
+  "sessionID": "2027GS",
+  "shortTitle": "Crisis Line Funding Amendments",
+  "generalProvisions": "This bill provides ongoing funding for the statewide mental health crisis line.",
+  "primeSponsorName": "Rep. Aaron Pike",
+  "floorSponsorName": "",
+  "lastAction": "House Rules Committee/ referred to Social Services Appropriations Subcommittee",
+  "lastActionDate": "01/23/2027",
+  "lastActionOwner": "House Rules Committee",
+  "actionHistoryList": [
+    {
+      "actionDate": "01/19/2027",
+      "description": "House/ received bill from Legislative Research",
+      "owner": "Clerk of the House"
+    },
+    {
+      "actionDate": "01/19/2027",
+      "description": "House/ 1st reading (Introduced)",
+      "owner": "Clerk of the House"
+    },
+    {
+      "actionDate": "01/23/2027",
+      "description": "House Rules Committee/ referred to Social Services Appropriations Subcommittee",
+      "owner": "House Rules Committee"
+    }
+  ],
+  "billVersionList": [
+    {
+      "subNumber": "0",
+      "sectionAffected": [
+        {
+          "secNo": "26B-5-610"
+        }
+      ],
+      "billDocs": [
+        {
+          "url": "/~2027/bills/static/HB0200.html",
+          "fileType": "html"
+        }
+      ]
+    }
+  ],
+  "trackingID": "TRKHB0200"
+}

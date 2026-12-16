@@ -1,0 +1,53 @@
+{
+  "billNumber": "HB0101",
+  "sessionID": "2027GS",
+  "shortTitle": "Pharmacy Practice Act Amendments",
+  "generalProvisions": "This bill amends definitions and scope provisions of the Pharmacy Practice Act.",
+  "primeSponsorName": "Rep. Karen Whitlock",
+  "floorSponsorName": "",
+  "lastAction": "House Rules Committee/ referred to House Health and Human Services Committee",
+  "lastActionDate": "01/27/2027",
+  "lastActionOwner": "House Rules Committee",
+  "actionHistoryList": [
+    {
+      "actionDate": "01/19/2027",
+      "description": "House/ received bill from Legislative Research",
+      "owner": "Clerk of the House"
+    },
+    {
+      "actionDate": "01/19/2027",
+      "description": "House/ 1st reading (Introduced)",
+      "owner": "Clerk of the House"
+    },
+    {
+      "actionDate": "01/22/2027",
+      "description": "House Rules Committee/ received bill",
+      "owner": "House Rules Committee"
+    },
+    {
+      "actionDate": "01/27/2027",
+      "description": "House Rules Committee/ referred to House Health and Human Services Committee",
+      "owner": "House Rules Committee"
+    }
+  ],
+  "billVersionList": [
+    {
+      "subNumber": "0",
+      "sectionAffected": [
+        {
+          "secNo": "58-17b-102"
+        },
+        {
+          "secNo": "58-17b-605"
+        }
+      ],
+      "billDocs": [
+        {
+          "url": "/~2027/bills/static/HB0101.html",
+          "fileType": "html"
+        }
+      ]
+    }
+  ],
+  "trackingID": "TRKHB0101"
+}

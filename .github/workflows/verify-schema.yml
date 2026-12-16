@@ -1,0 +1,25 @@
+name: Check Utah data fields
+
+# Run this once from the Actions tab after adding the UTAH_LEG_TOKEN secret.
+# A green check means the tracker understands the Legislature's data.
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Check field names
+        run: npm run -s tracker -- verify-schema
+        env:
+          UTAH_LEG_TOKEN: ${{ secrets.UTAH_LEG_TOKEN }}

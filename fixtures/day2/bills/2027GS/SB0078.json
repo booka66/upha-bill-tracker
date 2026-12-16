@@ -1,0 +1,53 @@
+{
+  "billNumber": "SB0078",
+  "sessionID": "2027GS",
+  "shortTitle": "Water Rights Amendments",
+  "generalProvisions": "This bill amends provisions related to change applications for water rights.",
+  "primeSponsorName": "Sen. Grace Holloway",
+  "floorSponsorName": "",
+  "lastAction": "Senate/ passed 3rd reading",
+  "lastActionDate": "01/30/2027",
+  "lastActionOwner": "Senate",
+  "actionHistoryList": [
+    {
+      "actionDate": "01/19/2027",
+      "description": "Senate/ received bill from Legislative Research",
+      "owner": "Clerk of the Senate"
+    },
+    {
+      "actionDate": "01/19/2027",
+      "description": "Senate/ 1st reading (Introduced)",
+      "owner": "Clerk of the Senate"
+    },
+    {
+      "actionDate": "01/20/2027",
+      "description": "Senate Rules Committee/ referred to Senate Natural Resources, Agriculture, and Environment Committee",
+      "owner": "Senate Rules Committee"
+    },
+    {
+      "actionDate": "01/30/2027",
+      "description": "Senate/ passed 3rd reading",
+      "owner": "Senate"
+    }
+  ],
+  "billVersionList": [
+    {
+      "subNumber": "0",
+      "sectionAffected": [
+        {
+          "secNo": "73-3-3"
+        },
+        {
+          "secNo": "73-3-8"
+        }
+      ],
+      "billDocs": [
+        {
+          "url": "/~2027/bills/static/SB0078.html",
+          "fileType": "html"
+        }
+      ]
+    }
+  ],
+  "trackingID": "TRKSB0078"
+}

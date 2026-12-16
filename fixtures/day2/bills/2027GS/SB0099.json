@@ -1,0 +1,63 @@
+{
+  "billNumber": "SB0099",
+  "sessionID": "2027GS",
+  "shortTitle": "Nicotine Product Flavor Restrictions",
+  "generalProvisions": "This bill prohibits the sale of flavored nicotine products other than in specialty retailers.",
+  "primeSponsorName": "Sen. Rachel Kim",
+  "floorSponsorName": "",
+  "lastAction": "Senate/ 3rd reading failed",
+  "lastActionDate": "02/01/2027",
+  "lastActionOwner": "Senate",
+  "actionHistoryList": [
+    {
+      "actionDate": "01/19/2027",
+      "description": "Senate/ received bill from Legislative Research",
+      "owner": "Clerk of the Senate"
+    },
+    {
+      "actionDate": "01/19/2027",
+      "description": "Senate/ 1st reading (Introduced)",
+      "owner": "Clerk of the Senate"
+    },
+    {
+      "actionDate": "01/21/2027",
+      "description": "Senate Rules Committee/ referred to Senate Health and Human Services Committee",
+      "owner": "Senate Rules Committee"
+    },
+    {
+      "actionDate": "01/25/2027",
+      "description": "Senate Comm - Favorable Recommendation",
+      "owner": "Senate Health and Human Services Committee"
+    },
+    {
+      "actionDate": "01/25/2027",
+      "description": "Senate/ 2nd reading",
+      "owner": "Senate"
+    },
+    {
+      "actionDate": "02/01/2027",
+      "description": "Senate/ 3rd reading failed",
+      "owner": "Senate"
+    }
+  ],
+  "billVersionList": [
+    {
+      "subNumber": "0",
+      "sectionAffected": [
+        {
+          "secNo": "76-10-101"
+        },
+        {
+          "secNo": "76-10-105.1"
+        }
+      ],
+      "billDocs": [
+        {
+          "url": "/~2027/bills/static/SB0099.html",
+          "fileType": "html"
+        }
+      ]
+    }
+  ],
+  "trackingID": "TRKSB0099"
+}
