@@ -22,6 +22,12 @@ export const TABS = {
   runLog: "Run Log",
 } as const;
 
+/** Link columns, with the short label a Google Sheet shows in place of the address. */
+export const LINK_LABELS: Record<string, string> = {
+  "Bill Link": "Open bill",
+  "Fiscal Note Link": "Fiscal note",
+};
+
 export const TRACKER_COLUMNS = [
   KEY,
   "Title",

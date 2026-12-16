@@ -205,6 +205,24 @@ describe("manual columns survive runs", () => {
     ).toEqual(["HB2"]);
   });
 
+  it("in Google Sheets: links show as short labels, read back as URLs and aren't rewritten", async () => {
+    const fake = new FakeSheet();
+    const sink = new SheetSink(fake.api(), "sheet");
+    const url = "https://le.utah.gov/~2027/bills/static/HB0001.html";
+    const plan = (r: Row) => ({ updates: new Map(), appends: [r], deletes: [] });
+    await sink.apply(TABS.tracker, [KEY, "Bill Link"], plan(row("HB1", { "Bill Link": url })));
+    expect(fake.grid(TABS.tracker)[1]?.[1]).toBe(`=HYPERLINK("${url}","Open bill")`);
+    expect((await sink.read(TABS.tracker))[0]?.["Bill Link"]).toBe(url);
+
+    const writes = fake.writes.length;
+    await sink.apply(TABS.tracker, [KEY, "Bill Link"], {
+      updates: new Map([["HB1", { "Bill Link": url }]]),
+      appends: [],
+      deletes: [],
+    });
+    expect(fake.writes.length).toBe(writes);
+  });
+
   it("keeps a bill that a person excluded visible in Review Queue", () => {
     const water = makeBill({ number: "SB0078", title: "Water Rights Amendments" });
     const excluded = placement(decide(water, cfg.relevance, "exclude"), { [OVERRIDE]: "Exclude" });

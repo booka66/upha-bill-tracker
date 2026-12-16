@@ -4,7 +4,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { sheets_v4 } from "googleapis";
 import { parseCsv, toCsv } from "./csv.ts";
-import { KEY, type Row, TABS, type TabPlan } from "./tables.ts";
+import { KEY, LINK_LABELS, type Row, TABS, type TabPlan } from "./tables.ts";
 
 export type TabName = (typeof TABS)[keyof typeof TABS];
 
@@ -93,13 +93,27 @@ function a1Column(index: number): string {
   return s;
 }
 
+/** A URL in a link column becomes a short clickable label, so no address is cut off. */
+function toCell(column: string, value: string): string {
+  const label = LINK_LABELS[column];
+  if (!label || !/^https?:\/\//.test(value)) return value;
+  return `=HYPERLINK("${value.replace(/"/g, '""')}","${label}")`;
+}
+
+function fromCell(column: string, cell: string): string {
+  if (!LINK_LABELS[column]) return cell;
+  const m = cell.match(/^=HYPERLINK\("((?:[^"]|"")*)"/i);
+  return m?.[1] ? m[1].replace(/""/g, '"') : cell;
+}
+
 const quoteTab = (tab: string) => `'${tab.replace(/'/g, "''")}'`;
 
 /**
  * Writes to a Google Sheet cell by cell. Existing rows only get their automatic cells written,
  * and only where the value changed. The Bill column of an existing row is never written, and
  * before deleting a row we re-read its Bill cell, so a person sorting mid-run can't make us
- * delete or relabel the wrong row.
+ * delete or relabel the wrong row. Link columns are written as HYPERLINK formulas (see toCell)
+ * and read back as plain URLs.
  */
 export class SheetSink implements Sink {
   private sheetIds = new Map<string, number>();
@@ -132,17 +146,27 @@ export class SheetSink implements Sink {
     return id;
   }
 
+  /** The tab's cells as shown, except link columns, which hold the cell as written (the formula). */
   private async grid(tab: TabName): Promise<string[][]> {
     await this.sheetId(tab);
-    const res = await this.api.spreadsheets.values.get({
-      spreadsheetId: this.spreadsheetId,
-      range: quoteTab(tab),
-    });
-    return (res.data.values ?? []).map((r) => r.map((c) => String(c ?? "")));
+    const get = (valueRenderOption: string) =>
+      this.api.spreadsheets.values
+        .get({ spreadsheetId: this.spreadsheetId, range: quoteTab(tab), valueRenderOption })
+        .then((res) => (res.data.values ?? []).map((r) => r.map((c) => String(c ?? ""))));
+    const [shown, written] = await Promise.all([get("FORMATTED_VALUE"), get("FORMULA")]);
+    const header = shown[0] ?? [];
+    return shown.map((cells, r) =>
+      r === 0
+        ? cells
+        : cells.map((c, i) => (LINK_LABELS[header[i] ?? ""] ? (written[r]?.[i] ?? c) : c)),
+    );
   }
 
   async read(tab: TabName): Promise<Row[]> {
-    return rowsFromGrid(await this.grid(tab)).rows;
+    const rows = rowsFromGrid(await this.grid(tab)).rows;
+    return rows.map((row) =>
+      Object.fromEntries(Object.entries(row).map(([h, v]) => [h, fromCell(h, v)])),
+    );
   }
 
   async apply(tab: TabName, columns: string[], plan: TabPlan, retried = false): Promise<void> {
@@ -151,6 +175,8 @@ export class SheetSink implements Sink {
     const header = mergedHeader(oldHeader, columns);
     const keyCol = header.indexOf(KEY);
     const data: sheets_v4.Schema$ValueRange[] = [];
+    const formulas: sheets_v4.Schema$ValueRange[] = [];
+    const cell = (c: number, row: number) => `${quoteTab(tab)}!${a1Column(c)}${row}`;
     if (header.length !== oldHeader.length) {
       data.push({ range: `${quoteTab(tab)}!A1`, values: [header] });
     }
@@ -166,16 +192,28 @@ export class SheetSink implements Sink {
         const current = grid[sheetRow - 1] ?? [];
         for (const [col, value] of Object.entries(cells)) {
           const c = header.indexOf(col);
-          if (c < 0 || c === keyCol || (current[c] ?? "") === value) continue;
-          data.push({ range: `${quoteTab(tab)}!${a1Column(c)}${sheetRow}`, values: [[value]] });
+          const written = toCell(col, value);
+          if (c < 0 || c === keyCol || (current[c] ?? "") === written) continue;
+          (written === value ? data : formulas).push({
+            range: cell(c, sheetRow),
+            values: [[written]],
+          });
         }
       }
     }
     // New rows go right after the last row we read.
     if (plan.appends.length) {
+      const first = grid.length + 1 + (grid.length === 0 ? 1 : 0);
       data.push({
-        range: `${quoteTab(tab)}!A${grid.length + 1 + (grid.length === 0 ? 1 : 0)}`,
-        values: plan.appends.map((r) => header.map((h) => r[h] ?? "")),
+        range: `${quoteTab(tab)}!A${first}`,
+        values: plan.appends.map((r) => header.map((h) => (LINK_LABELS[h] ? "" : (r[h] ?? "")))),
+      });
+      plan.appends.forEach((r, i) => {
+        header.forEach((h, c) => {
+          const written = toCell(h, r[h] ?? "");
+          if (LINK_LABELS[h] && written)
+            formulas.push({ range: cell(c, first + i), values: [[written]] });
+        });
       });
     }
 
@@ -188,6 +226,13 @@ export class SheetSink implements Sink {
       await this.api.spreadsheets.values.batchUpdate({
         spreadsheetId: this.spreadsheetId,
         requestBody: { valueInputOption: "RAW", data },
+      });
+    }
+    // Only link formulas are written as if typed; everything else stays literal text.
+    if (formulas.length) {
+      await this.api.spreadsheets.values.batchUpdate({
+        spreadsheetId: this.spreadsheetId,
+        requestBody: { valueInputOption: "USER_ENTERED", data: formulas },
       });
     }
 
