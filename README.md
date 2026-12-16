@@ -71,8 +71,6 @@ Skip this to start. Without a key everything works, the AI columns say "not asse
    | `ANTHROPIC_API_KEY` | the key from step 3 (optional) |
    | `WEBHOOK_URL` | optional: a Slack incoming-webhook URL, or any address that accepts a JSON post of `{"text": "..."}`. Each run's digest is posted there. |
 
-3. Go to **Settings**, then **Actions**, then **General**, and under "Workflow permissions" choose **Read and write permissions**, then **Save**. This lets the tracker save its memory file (see "How state is saved").
-
 ## Step 5. Check that the tracker understands the Legislature's data
 
 The Legislature doesn't publish the names of the fields in its data, so the tracker starts with educated guesses. This one-click check tests them against the real data.
