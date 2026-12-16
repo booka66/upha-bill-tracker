@@ -52,19 +52,23 @@
   ],
   "billVersionList": [
     {
-      "subNumber": "0",
-      "sectionAffected": [
+      "billDocs": [
+        {
+          "fileType": "Introduced",
+          "url": "/Session/2027/bills/introduced/SB0120.xml"
+        },
+        {
+          "fileType": "PubFN",
+          "url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/SB0120.fn.html"
+        }
+      ],
+      "subVersion": "0",
+      "sectionAffectedList": [
         {
           "secNo": "13-2-1"
         },
         {
           "secNo": "13-2-6"
-        }
-      ],
-      "billDocs": [
-        {
-          "url": "/~2027/bills/static/SB0120.html",
-          "fileType": "html"
         }
       ]
     }

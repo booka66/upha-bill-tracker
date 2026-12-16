@@ -1,7 +1,9 @@
 {
-  "agendaItems": [
+  "id": "1001",
+  "agendaitems": [
     {
-      "bill": "HB0012"
+      "item": "1",
+      "description": "H.B. 12"
     }
   ]
 }

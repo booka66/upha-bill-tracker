@@ -32,19 +32,23 @@
   ],
   "billVersionList": [
     {
-      "subNumber": "0",
-      "sectionAffected": [
+      "billDocs": [
+        {
+          "fileType": "Introduced",
+          "url": "/Session/2027/bills/introduced/HB0101.xml"
+        },
+        {
+          "fileType": "PubFN",
+          "url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/HB0101.fn.html"
+        }
+      ],
+      "subVersion": "0",
+      "sectionAffectedList": [
         {
           "secNo": "58-17b-102"
         },
         {
           "secNo": "58-17b-605"
-        }
-      ],
-      "billDocs": [
-        {
-          "url": "/~2027/bills/static/HB0101.html",
-          "fileType": "html"
         }
       ]
     }

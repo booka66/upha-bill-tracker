@@ -32,19 +32,23 @@
   ],
   "billVersionList": [
     {
-      "subNumber": "0",
-      "sectionAffected": [
+      "billDocs": [
+        {
+          "fileType": "Introduced",
+          "url": "/Session/2027/bills/introduced/HB0012.xml"
+        },
+        {
+          "fileType": "PubFN",
+          "url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/HB0012.fn.html"
+        }
+      ],
+      "subVersion": "0",
+      "sectionAffectedList": [
         {
           "secNo": "26B-3-108"
         },
         {
           "secNo": "26B-3-113"
-        }
-      ],
-      "billDocs": [
-        {
-          "url": "/~2027/bills/static/HB0012.html",
-          "fileType": "html"
         }
       ]
     }

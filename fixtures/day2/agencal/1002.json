@@ -1,8 +1,9 @@
 {
-  "agendaItems": [
+  "id": "1002",
+  "agendaitems": [
     {
-      "bill": "HB0200",
-      "shortTitle": "Crisis Line Funding Amendments"
+      "item": "1",
+      "description": "H.B. 200 Crisis Line Funding Amendments"
     }
   ]
 }

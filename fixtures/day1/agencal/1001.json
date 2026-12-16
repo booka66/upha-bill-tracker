@@ -1,8 +1,9 @@
 {
-  "agendaItems": [
+  "id": "1001",
+  "agendaitems": [
     {
-      "bill": "HB0012",
-      "shortTitle": "Medicaid Coverage Amendments"
+      "item": "1",
+      "description": "H.B. 12 Medicaid Coverage Amendments"
     }
   ]
 }

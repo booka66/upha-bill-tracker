@@ -27,16 +27,20 @@
   ],
   "billVersionList": [
     {
-      "subNumber": "0",
-      "sectionAffected": [
-        {
-          "secNo": "58-11a-302"
-        }
-      ],
       "billDocs": [
         {
-          "url": "/~2027/bills/static/HB0250.html",
-          "fileType": "html"
+          "fileType": "Introduced",
+          "url": "/Session/2027/bills/introduced/HB0250.xml"
+        },
+        {
+          "fileType": "PubFN",
+          "url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/HB0250.fn.html"
+        }
+      ],
+      "subVersion": "0",
+      "sectionAffectedList": [
+        {
+          "secNo": "58-11a-302"
         }
       ]
     }

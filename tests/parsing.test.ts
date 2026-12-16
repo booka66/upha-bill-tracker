@@ -26,7 +26,8 @@ describe("Utah bill parsing", () => {
       passedHouse: false,
       outcome: null,
       billUrl: "https://le.utah.gov/~2027/bills/static/HB0012.html",
-      textUrl: "https://le.utah.gov/~2027/bills/static/HB0012.html",
+      textUrl: "https://le.utah.gov/Session/2027/bills/introduced/HB0012.xml",
+      fiscalNoteUrl: "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/HB0012.fn.html",
     });
   });
 
@@ -53,6 +54,16 @@ describe("Utah bill parsing", () => {
     expect(parseBill(json, "HB0001", "", "2027GS").outcome).toBe(outcome);
   });
 
+  it("takes the committee from the latest standing-committee action, not Rules", () => {
+    const actions = [
+      ["Senate/ to standing committee", "Senate Health and Human Services Committee"],
+      ["Senate/ 1st reading (Introduced)", "Senate Rules Committee"],
+    ].map(([description, owner]) => ({ actionDate: "2027-01-23", description, owner }));
+    expect(parseBill({ actionHistoryList: actions }, "SB0001", "", "2027GS").committee).toBe(
+      "Senate Health and Human Services Committee",
+    );
+  });
+
   it("accepts alternate field names and missing fields without failing", () => {
     const b = parseBill(
       { title: "Alt Title", description: "Alt", sponsor: { fullName: "Rep. A" } },
@@ -71,7 +82,8 @@ describe("Utah bill parsing", () => {
 
   it("normalizes bill numbers and dates", () => {
     expect(normalizeNumber("H.B. 12")).toBe("HB0012");
-    expect(normalizeNumber("SJR 3")).toBe("SJR0003");
+    expect(normalizeNumber("SJR 3")).toBe("SJR003");
+    expect(normalizeNumber("HR0001")).toBe("HR0001");
     expect(parseDay("02/04/2027")).toBe("2027-02-04");
     expect(parseDay("2027-02-04T08:00:00")).toBe("2027-02-04");
     expect(parseDay("next week")).toBeNull();

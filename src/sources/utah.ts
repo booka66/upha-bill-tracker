@@ -1,9 +1,8 @@
 // The only file that knows the Utah Legislature's API.
 //
-// The Legislature does not publish its JSON field names, so every field below lists the names
-// we guess it might use, most likely first. `tracker verify-schema` fetches real data and
-// reports each field none of whose names appear. Fix a field by adding the real name to its
-// list. See ASSUMPTIONS.md for why each guess was made.
+// The Legislature does not publish its JSON field names. Each field below lists the name seen in
+// real responses (checked 2026-12-16) first, then older guesses. `tracker verify-schema` fetches
+// real data and reports each field none of whose names appear; fix one by adding the new name.
 import { z } from "zod";
 import type { Fetcher } from "../http.ts";
 import { type Bill, type Hearing, makeBill, type Outcome } from "../models.ts";
@@ -21,14 +20,12 @@ export const FIELDS = {
     description: ["generalProvisions", "description", "generalProvision"],
     sponsor: ["primeSponsorName", "sponsor", "primeSponsor"],
     floorSponsor: ["floorSponsorName", "floorSponsor"],
-    status: ["status", "billStatus", "currentStatus"],
+    // The API has no status field; where the bill sits now is the closest thing.
+    status: ["lastActionOwner", "status"],
     lastAction: ["lastAction", "lastActionDescription"],
     lastActionDate: ["lastActionDate", "lastActionTime"],
-    lastActionOwner: ["lastActionOwner", "lastActionLocation"],
-    committee: ["assignedCommittee", "committee", "currentCommittee"],
     actions: ["actionHistoryList", "actionHistory", "actions"],
     versions: ["billVersionList", "versions", "billVersions"],
-    fiscalNoteUrl: ["fiscalNoteUrl", "fiscalNote", "fnUrl"],
   },
   action: {
     date: ["actionDate", "date"],
@@ -36,27 +33,26 @@ export const FIELDS = {
     owner: ["owner", "location", "actionOwner"],
   },
   version: {
-    label: ["subNumber", "substitute", "versionLabel", "version", "billVersion"],
-    sections: ["sectionAffected", "sectionsAffected", "codeSections"],
+    label: ["subVersion", "subNumber", "substitute", "versionLabel", "version"],
+    sections: ["sectionAffectedList", "sectionAffected", "codeSections"],
     docs: ["billDocs", "documents", "docs"],
   },
   section: { code: ["secNo", "section", "sectionNumber"] },
   doc: { url: ["url", "docUrl", "link"], type: ["fileType", "type", "format"] },
+  // The file list holds only bills not yet numbered; a numbered bill leaves it for the bill list.
   fileList: {
     container: ["files", "fileList", "list"],
-    id: ["fileName", "requestNumber", "file", "id"],
-    number: ["billNumber", "number"],
-    title: ["shortTitle", "title", "description"],
-    sponsor: ["sponsor", "primeSponsor", "primeSponsorName", "requestor"],
-    updateTime: ["updatetime", "updateTime", "lastUpdate"],
+    id: ["trackingID", "fileName", "id"],
+    title: ["shortTitle", "title"],
+    sponsor: ["sponsor", "primeSponsorName"],
   },
+  // mtgTime is one value such as "2027-01-28T14:00:00.000Z" holding both the day and the time.
   meeting: {
-    container: ["meetings", "meetingList", "calendar"],
+    container: ["items", "meetings"],
     id: ["mtgID", "meetingID", "id"],
-    committee: ["committee", "committeeName", "description"],
-    date: ["mtgDate", "meetingDate", "date"],
+    committee: ["committee", "committeeName"],
     time: ["mtgTime", "startTime", "time"],
-    location: ["location", "room"],
+    location: ["mtgPlace", "location", "room"],
   },
 } as const;
 
@@ -116,13 +112,14 @@ function records(json: unknown, container: readonly string[]): Raw[] {
   return rows.map(asObject).filter((r): r is Raw => r !== null);
 }
 
-/** "HB 12", "H.B. 12" and "HB0012" all become "HB0012". */
+/** "H.B. 12" becomes "HB0012" and "H.J.R. 1" becomes "HJR001": the API pads every number to 6 characters. */
 export function normalizeNumber(raw: string): string {
   const m = raw
     .replace(/[.\s]/g, "")
     .toUpperCase()
     .match(/^([A-Z]+)0*(\d+)$/);
-  return m ? `${m[1]}${m[2]?.padStart(4, "0")}` : raw.trim();
+  if (!m?.[1] || !m[2]) return raw.trim();
+  return `${m[1]}${m[2].padStart(Math.max(1, 6 - m[1].length), "0")}`;
 }
 
 const BILL_IN_TEXT = /\b([HS])\.?\s?(B|JR|CR|R)\.?\s?(\d{1,4})\b/gi;
@@ -146,6 +143,22 @@ export function parseDay(raw: string): string | null {
   const us = raw.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
   if (us) return `${us[3]}-${us[1]?.padStart(2, "0")}-${us[2]?.padStart(2, "0")}`;
   return null;
+}
+
+/**
+ * "2027-01-28T14:00:00.000Z" becomes "2:00 PM". The trailing Z is ignored: the calendar's
+ * times read as Utah wall-clock times (a guess, see ASSUMPTIONS.md).
+ */
+export function clockTime(raw: string): string {
+  const m = raw.match(/T(\d{1,2}):(\d{2})/);
+  if (!m) return "";
+  const h = Number(m[1]);
+  return `${((h + 11) % 12) + 1}:${m[2]} ${h < 12 ? "AM" : "PM"}`;
+}
+
+/** mtgTime with the hour padded, since the API writes "T9:00" as well as "T13:30". */
+function sortKey(meeting: Raw): string {
+  return text(pick(meeting, FIELDS.meeting.time)).replace(/T(\d):/, "T0$1:");
 }
 
 function absolute(url: string): string {
@@ -183,7 +196,7 @@ export function parseBill(
   const versions = list(pick(raw, f.versions))
     .map(asObject)
     .filter((v): v is Raw => v !== null);
-  const latest = versions.at(-1) ?? null;
+  const latest = versions.find((v) => v.activeVersion === true) ?? versions.at(-1) ?? null;
   const lastActionRecord = actions.at(-1);
 
   let passedHouse = false;
@@ -200,12 +213,20 @@ export function parseBill(
     }
   }
 
-  const docs = list(pick(latest, FIELDS.version.docs))
-    .map(asObject)
-    .filter((d): d is Raw => d !== null);
-  const htmlDoc =
-    docs.find((d) => /htm/i.test(text(pick(d, FIELDS.doc.type)) + text(pick(d, FIELDS.doc.url)))) ??
-    docs[0];
+  const docsOf = (v: Raw | null) =>
+    list(pick(v, FIELDS.version.docs))
+      .map(asObject)
+      .filter((d): d is Raw => d !== null)
+      .map((d) => ({ type: text(pick(d, FIELDS.doc.type)), url: text(pick(d, FIELDS.doc.url)) }));
+  const docs = versions.flatMap(docsOf);
+  const isBillText = (d: { url: string }) => /\/bills\//i.test(d.url) && /\.xml$/i.test(d.url);
+  // Bill text is the enrolled copy once there is one, else the current version's XML.
+  const textDoc =
+    docs.find((d) => isBillText(d) && /enrolled/i.test(d.type)) ??
+    docsOf(latest).find(isBillText) ??
+    docs.filter(isBillText).at(-1);
+  const fiscalNotes = docs.filter((d) => /^PubFN$/i.test(d.type));
+  const fiscalNote = fiscalNotes.find((d) => /\.html?$/i.test(d.url)) ?? fiscalNotes[0];
 
   return makeBill({
     number,
@@ -215,11 +236,8 @@ export function parseBill(
     sponsor: text(pick(raw, f.sponsor)),
     floorSponsor: text(pick(raw, f.floorSponsor)),
     version: versionLabel(latest, versions.length),
-    committee: text(pick(raw, f.committee)) || committeeFromActions(actions),
-    status:
-      text(pick(raw, f.status)) ||
-      text(pick(raw, f.lastActionOwner)) ||
-      (lastActionRecord?.owner ?? ""),
+    committee: committeeFromActions(actions),
+    status: text(pick(raw, f.status)) || (lastActionRecord?.owner ?? ""),
     lastAction: text(pick(raw, f.lastAction)) || (lastActionRecord?.description ?? ""),
     lastActionDate: text(pick(raw, f.lastActionDate)) || (lastActionRecord?.date ?? ""),
     codeSections: sectionCodes(pick(latest, FIELDS.version.sections)),
@@ -227,9 +245,8 @@ export function parseBill(
     passedSenate,
     outcome,
     billUrl: `${SITE}/~${year}/bills/static/${number}.html`,
-    fiscalNoteUrl:
-      absolute(text(pick(raw, f.fiscalNoteUrl))) || `${SITE}/lfa/fnotes/${year}/${number}.fn.pdf`,
-    textUrl: absolute(text(pick(htmlDoc ?? null, FIELDS.doc.url))),
+    fiscalNoteUrl: absolute(fiscalNote?.url ?? ""),
+    textUrl: absolute(textDoc?.url ?? ""),
   });
 }
 
@@ -245,12 +262,12 @@ function versionLabel(latest: Raw | null, count: number): string {
   return count > 1 ? `Version ${count}` : "Original";
 }
 
-/** The committee named by the latest referral action, else the latest committee owner. */
+/** The standing committee the bill was last sent to. Rules committees only schedule bills. */
 function committeeFromActions(actions: { description: string; owner: string }[]): string {
   for (const a of [...actions].reverse()) {
+    if (/to standing committee/i.test(a.description)) return a.owner;
     const m = a.description.match(/referr?ed to (the )?(.+?committee)/i);
     if (m?.[2]) return m[2].trim();
-    if (/committee/i.test(a.owner)) return a.owner;
   }
   return "";
 }
@@ -297,14 +314,12 @@ export class UtahSource implements BillSource {
     const json = await this.fetcher.apiJson(`bills/${this.session}/filelist`);
     const f = FIELDS.fileList;
     return records(json, f.container)
-      .filter((r) => !text(pick(r, f.number)))
       .map((r) => ({ r, id: text(pick(r, f.id)) }))
       .filter(({ id }) => id)
       .map(({ r, id }) =>
         makeBill({
           number: `Unnumbered ${id}`,
           numbered: false,
-          updateTime: text(pick(r, f.updateTime)),
           title: text(pick(r, f.title)),
           sponsor: text(pick(r, f.sponsor)),
           status: "Not yet numbered",
@@ -318,13 +333,12 @@ export class UtahSource implements BillSource {
     const out = new Map<string, Hearing>();
     const f = FIELDS.meeting;
     const upcoming = meetings
-      .map((m) => ({ m, day: parseDay(text(pick(m, f.date))) }))
+      .filter((m) => text(pick(m, f.committee)))
+      .map((m) => ({ m, day: parseDay(text(pick(m, f.time))) }))
       .filter(
         (x): x is { m: Raw; day: string } => x.day !== null && x.day >= today && x.day <= last,
       )
-      .sort((a, b) =>
-        (a.day + text(pick(a.m, f.time))).localeCompare(b.day + text(pick(b.m, f.time))),
-      );
+      .sort((a, b) => sortKey(a.m).localeCompare(sortKey(b.m)));
     for (const { m, day } of upcoming) {
       const bills = billsMentioned(m);
       const id = text(pick(m, f.id));
@@ -336,7 +350,7 @@ export class UtahSource implements BillSource {
         }
       }
       const hearing: Hearing = {
-        when: [day, text(pick(m, f.time))].filter(Boolean).join(" "),
+        when: [day, clockTime(text(pick(m, f.time)))].filter(Boolean).join(" "),
         committee: text(pick(m, f.committee)),
         location: text(pick(m, f.location)),
       };

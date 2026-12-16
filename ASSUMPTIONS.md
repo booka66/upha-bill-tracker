@@ -1,30 +1,17 @@
 # Assumptions
 
-Every guess made while building the tracker. The first section matters most. Run `npm run tracker -- verify-schema` as soon as you have a token, and fix what it reports.
+Every guess made while building the tracker. The first section matters most. Run `npm run tracker -- verify-schema` again if the Legislature changes its data.
 
-## 1. Utah API field names (must be confirmed by `verify-schema`)
+## 1. Utah API field names (confirmed 2026-12-16)
 
-The Legislature's developer page (https://le.utah.gov/data/developer.htm) lists the endpoints and polling limits but shows no field names or sample responses. Every name below is a guess. Each field in `src/sources/utah.ts` (`FIELDS`) lists a few names, tried in order. `verify-schema` fetches a real bill list, one real bill, the file list and the meeting calendar. It then lists each field where none of the guessed names appear, plus the real keys the mapping doesn't use, which is where the right name usually is.
+The Legislature's developer page (https://le.utah.gov/data/developer.htm) shows no field names. The names in `FIELDS` in `src/sources/utah.ts` were checked against real 2026GS and 2027GS responses on 2026-12-16, and `verify-schema` found all of them. Some things the tracker needs aren't in the data, so they're worked out instead:
 
-| What | Names tried |
-|---|---|
-| Bill list wrapper | `bills`, `billList`, `list` (or a bare array) |
-| Bill number in the list | `number`, `billNumber`, `bill` |
-| Update stamp in the list | `updatetime`, `updateTime`, `lastUpdate`, `updated` |
-| Title | `shortTitle`, `title` |
-| Description | `generalProvisions`, `description`, `generalProvision` |
-| Sponsor | `primeSponsorName`, `sponsor`, `primeSponsor` |
-| Floor sponsor | `floorSponsorName`, `floorSponsor` |
-| Status | `status`, `billStatus`, `currentStatus`, then `lastActionOwner` |
-| Last action | `lastAction`, `lastActionDescription`, then the newest action in the history |
-| Last action date | `lastActionDate`, `lastActionTime`, then the newest action's date |
-| Committee | `assignedCommittee`, `committee`, `currentCommittee`, then worked out from the action history |
-| Action history | `actionHistoryList`, `actionHistory`, `actions`, each with `actionDate`, `description`, `owner` |
-| Versions | `billVersionList`, `versions`, `billVersions`, each with `subNumber`, `sectionAffected` (items with `secNo`), `billDocs` (items with `url`, `fileType`) |
-| Fiscal note link | `fiscalNoteUrl`, `fiscalNote`, `fnUrl` |
-| Unnumbered file list | `files`, `fileList`, `list`; each with `fileName`, `billNumber`, `shortTitle`, `sponsor`, `updatetime` |
-| Meeting calendar (`legcal`) | `meetings`, `meetingList`, `calendar`; each with `mtgID`, `committee`, `mtgDate`, `mtgTime`, `location` |
-| Agenda (`agencal/<id>`) | No field names assumed. Bill numbers are found by scanning every text value for patterns like `HB0012`, `H.B. 12` or `SJR 3`. |
+- **Status.** No status field exists. The tracker uses `lastActionOwner`, which says where the bill sits now, such as "Senate Rules Committee".
+- **Committee.** No committee field exists. The tracker uses the owner of the latest "to standing committee" action, or a "referred to ... Committee" action.
+- **Fiscal note.** It's the `PubFN` document in the version's `billDocs`, preferring the `.html` copy over the `.pdf`.
+- **Bill text.** It's the enrolled XML if there is one, otherwise the current version's XML.
+- **Unnumbered files.** The file list (`filelist`) holds only files that don't have a number yet, with `trackingID`, `shortTitle` and `sponsor`. The sponsor is a short code such as "TEUSCJ", not a name. Bills in the bill list also have a `trackingID`. **Guess:** it's the same ID the file had before it got a number. The tracker doesn't link the two yet.
+- **Meeting times.** The meeting calendar (`legcal`) puts the day and time together in `mtgTime`, such as "2027-01-28T14:00:00.000Z". **Guess:** the time is Utah local time even though it ends in Z. The bill's own `agendaList` shows the same meeting as "2026-01-28 14:00:00.0", which reads like local time.
 
 Related guesses:
 
@@ -32,11 +19,11 @@ Related guesses:
 - **Milestones come from action wording.** "passed 3rd reading" with a House/Senate prefix means a chamber passed it. "Governor Signed", "Governor Vetoed" and "without signature" are final actions. "Enrolled" means enrolled. "3rd reading ... failed", "House/ filed", "Senate/ filed", "strike enacting clause" and "not passed" mean failed. These patterns are in `MILESTONES` in `src/sources/utah.ts`. A veto override isn't recognized yet.
 - A version label of `0` means the original. `1`, `2` and so on mean the 1st or 2nd substitute.
 - Bill link: `https://le.utah.gov/~<year>/bills/static/<bill>.html`.
-- Fiscal note link, when the API gives none: `https://le.utah.gov/lfa/fnotes/<year>/<bill>.fn.pdf`.
 - Relative document URLs are relative to `https://le.utah.gov`.
 - Agenda IDs fetched with `agencal/<mtgID>` are the same IDs as in `legcal`.
-- Dates come as `MM/DD/YYYY` or ISO `YYYY-MM-DD`.
-- An unnumbered file shows as "Unnumbered <file name>". When it gets a number it appears as a new bill and the unnumbered row is removed, unless someone wrote notes on it. The two can't be linked automatically because we don't know a shared field.
+- Dates come as `M/D/YYYY` (`lastActionDate`) or `YYYY-MM-DD hh:mm:ss` (actions).
+- `agencal/<id>` answered quickly for an upcoming meeting but hung for a past one, so the tracker fetches agendas only for upcoming meetings.
+- An unnumbered file shows as "Unnumbered <trackingID>". When it gets a number it appears as a new bill and the unnumbered row is removed, unless someone wrote notes on it. Notes on the unnumbered row don't move to the numbered one.
 
 ## 2. Health filter
 

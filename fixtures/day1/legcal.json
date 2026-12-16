@@ -1,18 +1,16 @@
 {
-  "meetings": [
+  "items": [
     {
-      "mtgID": "1001",
       "committee": "House Health and Human Services Committee",
-      "mtgDate": "01/27/2027",
-      "mtgTime": "8:00 AM",
-      "location": "30 House Building"
+      "mtgTime": "2027-01-27T8:00:00.000Z",
+      "mtgPlace": "30 House Building",
+      "mtgID": "1001"
     },
     {
-      "mtgID": "1000",
       "committee": "House Education Committee",
-      "mtgDate": "01/24/2027",
-      "mtgTime": "2:00 PM",
-      "location": "20 House Building"
+      "mtgTime": "2027-01-24T14:00:00.000Z",
+      "mtgPlace": "20 House Building",
+      "mtgID": "1000"
     }
   ]
 }

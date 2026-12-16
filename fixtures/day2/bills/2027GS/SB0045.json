@@ -32,25 +32,39 @@
   ],
   "billVersionList": [
     {
-      "subNumber": "0",
-      "sectionAffected": [
+      "billDocs": [
+        {
+          "fileType": "Introduced",
+          "url": "/Session/2027/bills/introduced/SB0045.xml"
+        },
+        {
+          "fileType": "PubFN",
+          "url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/SB0045.fn.html"
+        }
+      ],
+      "subVersion": "0",
+      "sectionAffectedList": [
         {
           "secNo": "26B-7-503"
         },
         {
           "secNo": "26B-7-507"
         }
-      ],
-      "billDocs": [
-        {
-          "url": "/~2027/bills/static/SB0045.html",
-          "fileType": "html"
-        }
       ]
     },
     {
-      "subNumber": "1",
-      "sectionAffected": [
+      "billDocs": [
+        {
+          "fileType": "Substitute",
+          "url": "/Session/2027/bills/amended/SB0045S01.xml"
+        },
+        {
+          "fileType": "PubFN",
+          "url": "https://pf.utleg.gov/public-web/sessions/2027GS/fiscal-notes/SB0045S01.fn.html"
+        }
+      ],
+      "subVersion": "1",
+      "sectionAffectedList": [
         {
           "secNo": "26B-7-503"
         },
@@ -59,12 +73,6 @@
         },
         {
           "secNo": "26B-7-516"
-        }
-      ],
-      "billDocs": [
-        {
-          "url": "/~2027/bills/static/SB0045S01.html",
-          "fileType": "html"
         }
       ]
     }
