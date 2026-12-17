@@ -124,6 +124,12 @@ relevance:
       - property insurance
       - crop insurance
       - unemployment insurance
+      - rental insurance
+      - renters insurance
+      - renter's insurance
+      - homeowners insurance
+      - homeowner's insurance
+      - educator liability
 
 impact:
   enabled: true
