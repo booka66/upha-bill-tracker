@@ -60,7 +60,7 @@ Skip this to start. Without a key everything works, the AI columns say "not asse
 
 ## Step 4. Put the code on GitHub and add the secrets
 
-1. The code is already on GitHub at https://github.com/booka66/upha-bill-tracker. No passwords or keys go in the repository. They go in the next step.
+1. The code lives in this GitHub repository. No passwords or keys go in the repository. They go in the next step.
 2. In the repository, go to **Settings**, then **Secrets and variables**, then **Actions**, then **New repository secret**, and add each of these:
 
    | Name | Value |
