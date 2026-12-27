@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
- "lastBillFetch": "2026-12-26T08:31:56.846Z",
- "lastCalendarFetch": "2026-12-26T08:31:56.846Z",
+ "lastBillFetch": "2026-12-27T10:04:32.649Z",
+ "lastCalendarFetch": "2026-12-27T10:04:32.649Z",
  "bills": {
   "HB0011": {
    "number": "HB0011",
@@ -8311,6 +8311,27 @@
    "title": "Large Data Center Amendments",
    "description": "",
    "sponsor": "",
+   "floorSponsor": "",
+   "version": "",
+   "committee": "",
+   "status": "Not yet numbered",
+   "lastAction": "",
+   "lastActionDate": "",
+   "codeSections": [],
+   "passedHouse": false,
+   "passedSenate": false,
+   "outcome": null,
+   "billUrl": "",
+   "fiscalNoteUrl": "",
+   "textUrl": ""
+  },
+  "Unnumbered INIJBMCMXS": {
+   "number": "Unnumbered INIJBMCMXS",
+   "numbered": false,
+   "updateTime": "",
+   "title": "Local School Board Election Amendments",
+   "description": "",
+   "sponsor": "CHAPPD",
    "floorSponsor": "",
    "version": "",
    "committee": "",
