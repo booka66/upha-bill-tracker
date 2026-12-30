@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
- "lastBillFetch": "2026-12-29T11:38:45.693Z",
- "lastCalendarFetch": "2026-12-29T11:38:45.693Z",
+ "lastBillFetch": "2026-12-30T08:32:42.470Z",
+ "lastCalendarFetch": "2026-12-30T08:32:42.470Z",
  "bills": {
   "HB0011": {
    "number": "HB0011",
@@ -7134,6 +7134,27 @@
    "fiscalNoteUrl": "",
    "textUrl": ""
   },
+  "Unnumbered AVIIABCRUA": {
+   "number": "Unnumbered AVIIABCRUA",
+   "numbered": false,
+   "updateTime": "",
+   "title": "Local School Board Reporting",
+   "description": "",
+   "sponsor": "BALDEH",
+   "floorSponsor": "",
+   "version": "",
+   "committee": "",
+   "status": "Not yet numbered",
+   "lastAction": "",
+   "lastActionDate": "",
+   "codeSections": [],
+   "passedHouse": false,
+   "passedSenate": false,
+   "outcome": null,
+   "billUrl": "",
+   "fiscalNoteUrl": "",
+   "textUrl": ""
+  },
   "Unnumbered AYDMWSXKIA": {
    "number": "Unnumbered AYDMWSXKIA",
    "numbered": false,
@@ -8839,7 +8860,7 @@
    "number": "Unnumbered KPTNVBCAHH",
    "numbered": false,
    "updateTime": "",
-   "title": "County Formation Amendments",
+   "title": "Special District Withdrawal Amendments",
    "description": "",
    "sponsor": "TEUSCJ",
    "floorSponsor": "",
@@ -11193,7 +11214,7 @@
    "updateTime": "",
    "title": "Consumer Protection Amendments",
    "description": "",
-   "sponsor": "THURSNK",
+   "sponsor": "DEFAYA",
    "floorSponsor": "",
    "version": "",
    "committee": "",
