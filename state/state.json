@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
- "lastBillFetch": "2026-12-31T10:36:23.049Z",
- "lastCalendarFetch": "2026-12-31T10:36:23.049Z",
+ "lastBillFetch": "2027-01-01T15:22:33.112Z",
+ "lastCalendarFetch": "2027-01-01T15:22:33.112Z",
  "bills": {
   "HB0011": {
    "number": "HB0011",
@@ -10253,6 +10253,27 @@
    "title": "Uniform State Indian Child Welfare Act",
    "description": "",
    "sponsor": "MCKELMK",
+   "floorSponsor": "",
+   "version": "",
+   "committee": "",
+   "status": "Not yet numbered",
+   "lastAction": "",
+   "lastActionDate": "",
+   "codeSections": [],
+   "passedHouse": false,
+   "passedSenate": false,
+   "outcome": null,
+   "billUrl": "",
+   "fiscalNoteUrl": "",
+   "textUrl": ""
+  },
+  "Unnumbered RSRNEAXJSW": {
+   "number": "Unnumbered RSRNEAXJSW",
+   "numbered": false,
+   "updateTime": "",
+   "title": "Power Facility Closure Amendments",
+   "description": "",
+   "sponsor": "SHELLT",
    "floorSponsor": "",
    "version": "",
    "committee": "",
